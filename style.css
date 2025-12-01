@@ -1,0 +1,310 @@
+html {scroll-behavior: smooth;
+      scroll-padding-top: 100px;}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    /* Menggunakan Putih Off-White untuk latar belakang body */
+    background-color: var(--color-light); 
+    color: var(--color-bg-dark); 
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+:root {
+    --color-primary: #3b4d3b;     /* Hijau Tua */
+    --color-accent: #FCB53B;      /* Kuning Cerah */
+    --color-secondary: #FFE797;   /* Kuning Pucat */
+    --color-contrast: #A72703;    /* Cokelat Merah */
+    --color-light: #f9fdf9;       /* Hampir Putih */
+}
+
+.wrapper {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.hero-section {
+    position: relative; 
+    color: var(--color-light);
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    min-height: 92vh; 
+    padding: 0; 
+    overflow: hidden; 
+}
+
+.slideshow-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden; 
+    width: 100%;
+    height: 100%;
+}
+
+.hero-content {
+    z-index: 2; 
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    
+    width: 100%; 
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.432); 
+    z-index: 1; 
+    animation: slide-scroll 10s infinite ease-in-out; 
+}
+
+/* =======================================
+   SLIDESHOW BACKGROUND DAN SLIDE (TETAP SAMA)
+   ======================================= */
+.slideshow-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300%; 
+    height: 100%;
+    z-index: 0; 
+    
+    /* ANIMASI: Ganti 10s dengan durasi total yang diinginkan */
+    animation: slide-scroll 10s infinite ease-in-out; 
+}
+
+/* Setiap Foto/Slide */
+.slide {
+    width: calc(100% / 3); 
+    height: 100%;
+    float: left; 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+/* KEYFRAMES: Menentukan pergerakan */
+@keyframes slide-scroll {
+    /* FOTO 1 */
+    0% { transform: translateX(0); } /* Mulai */
+    27% { transform: translateX(0); } /* Tahan 27% waktu */
+    
+    /* FOTO 2 */
+    33% { transform: translateX(-33.3333%); } /* Bergeser ke kiri (Foto 2 masuk) */
+    60% { transform: translateX(-33.3333%); } /* Tahan */
+    
+    /* FOTO 3 */
+    66% { transform: translateX(-66.6666%); } /* Bergeser lagi (Foto 3 masuk) */
+    93% { transform: translateX(-66.6666%); } /* Tahan */
+    
+    /* Kembali ke FOTO 1 */
+    100% { transform: translateX(0); }
+}
+
+
+#tentang {
+    background-color: var(--color-light); /* Latar belakang section tetap terang */
+}
+
+/* Container utama untuk layout 2 kolom (Foto & Teks) */
+.about-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    
+    /* GANTI WARNA LATAR (DARI dark-navy KE Hijau Tua) */
+    background-color: var(--color-primary); 
+    color: var(--color-light);
+    padding: 50px;
+    border-radius: 12px;
+    max-width: 1000px;
+    margin: 40px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Area Gambar (Kolom Kiri) */
+.about-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 400px;
+    border-radius: 8px;
+    background: url('assets/ttgkami.jpg') no-repeat center center/cover;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Area Teks (Kolom Kanan) */
+.about-info-content {
+    flex: 2;
+}
+
+.about-info-content h3 {
+    font-size: 2.2em;
+    /* GANTI WARNA JUDUL DI DALAM BOX KE Kuning Cerah */
+    color: var(--color-accent); 
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.description-text {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    /* Teks deskripsi di dalam box menggunakan warna standar light/putih */
+}
+
+/* Grid untuk Detail Kontak/Statistik */
+.stats-grid {
+    /* ... (Tetap Sama) ... */
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stats-grid h4 {
+    /* MENGGUNAKAN Kuning Pucat untuk label */
+    color: var(--color-secondary); 
+    font-size: 0.9em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.stats-grid p {
+    font-weight: 600;
+    font-size: 1.0em;
+}
+
+/* Tombol Instagram */
+.instagram-button {
+    /* ... (Tetap Sama) ... */
+    padding: 12px 25px;
+    /* GANTI BACKGROUND KE Kuning Cerah */
+    background-color: var(--color-accent); 
+    /* GANTI WARNA TEKS KE Kontras */
+    color: var(--color-contrast); 
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.instagram-button:hover {
+    /* Hover ke warna Kontras/Cokelat Merah */
+    background-color: var(--color-contrast); 
+    /* Teks hover ke Kuning Pucat */
+    color: var(--color-secondary); 
+    transform: translateY(-2px);
+}
+
+/* Media Query untuk Responsif */
+@media (max-width: 900px) {
+    .about-container {
+        flex-direction: column;
+        padding: 40px 30px;
+    }
+    
+    .about-image {
+        min-width: 100%;
+        order: -1;
+    }
+    
+    .image-placeholder {
+        height: 250px;
+    }
+}
+
+.featured-section-puding {
+    background-color: #f7f7f7; 
+    position: relative; 
+    overflow: hidden; /* Penting agar dekorasi tidak keluar batas */
+}
+
+/* Dekorasi: Tambahkan Aksen Pola di Latar Belakang */
+.featured-section-puding::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 93%;
+    z-index: 0; /* Pastikan di belakang konten utama */
+    
+    /* Gunakan Aksen Kuning Pucat (#FFE797) sebagai pola */
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 231, 151, 0.1), /* Warna Kuning Pucat dengan transparansi 10% */
+        rgba(255, 231, 151, 0.1) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    /* Sedikit opacity agar tidak terlalu ramai/mengganggu */
+    opacity: 0.7; 
+}
+
+/* Pastikan konten utama selalu di atas dekorasi */
+.featured-section-puding .container {
+    position: relative;
+    z-index: 10;
+}
+
+/* Styling Card Keunggulan */
+.feature-card-puding {
+    background-color: #FFFFFF;
+    padding: 3rem 1.5rem; 
+    height: 100%;
+    border-radius: 1rem; 
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); 
+    transition: all 0.4s ease-in-out; 
+    position: relative; 
+    z-index: 15; /* Lebih tinggi dari container */
+}
+
+/* Efek Hover */
+.feature-card-puding:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); 
+    transform: translateY(-8px); 
+}
+
+/* Styling Ikon */
+.feature-card-puding i {
+    font-size: 3.5rem; 
+    margin-bottom: 0.5rem;
+    color: #FCB53B; 
+}
+
+/* === DIVIDER UNIK ANTAR CARD === */
+
+@media (min-width: 768px) {
+    /* Tambahkan aksen pemisah di kolom pertama dan kedua */
+    .featured-section-puding .col-md-4:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        height: 50%; 
+        width: 2px; 
+        top: 25%; 
+        right: 0;
+        border-right: 2px dashed #84994F; 
+        z-index: 10;
+    }
+    
+    /* Perbaikan: Atur posisi row relatif agar divider bekerja */
+    .featured-section-puding .row {
+        position: relative;
+    }
+}
+

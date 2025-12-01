@@ -1,0 +1,42 @@
+:root {
+    --color-primary: #3b4d3b;     /* Hijau Tua */
+    --color-accent: #FCB53B;      /* Kuning Cerah */
+    --color-secondary: #FFE797;   /* Kuning Pucat */
+    --color-contrast: #A72703;    /* Cokelat Merah */
+    --color-light: #f9fdf9;       /* Hampir Putih (Untuk Latar) */
+}
+
+/* 1. Latar Belakang Navbar: Biru Tua (#3D74B6) */
+.navbar-puding-kustom {
+    background-color: #3D74B6 !important;
+}
+
+/* 2. Warna Teks Navbar Brand: Kuning Krim (#FBF5DE) */
+.navbar-puding-kustom .navbar-brand {
+    color: #FBF5DE !important;
+}
+
+/* 3. Warna Tombol Pencarian: Merah Bata/Oranye (#DC3C22) */
+.btn-custom-search {
+    background-color: #DC3C22;
+    color: #FBF5DE; /* Teks tombol kuning krim */
+    border-color: #DC3C22;
+}
+
+/* Hover effect untuk tombol pencarian */
+.btn-custom-search:hover {
+    background-color: #EAC8A6; /* Cokelat Muda saat di-hover */
+    color: #3D74B6; /* Teks berubah biru tua saat di-hover */
+    border-color: #EAC8A6;
+}
+
+/* 4. Warna Aksen Link Aktif: Cokelat Muda/Peach (#EAC8A6) */
+.navbar-puding-kustom .navbar-nav .nav-link.active,
+.navbar-puding-kustom .navbar-nav .nav-link:hover {
+    color: #EAC8A6 !important; 
+}
+
+
+/* ======================================= */
+/* 7. PRODUK (PRODUCT GRID) */
+/* ======================================= */
